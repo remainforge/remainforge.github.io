@@ -1,0 +1,74 @@
+REMAIN FORGE  /  UNREAL ENGINE 5.8 AND 5.9
+RF Inventory + Companion
+
+Manage two inventories, send a companion to collect items and restore a single-player session. This guide uses the Windows keyboard and mouse demo.
+
+Try your first pickup
+
+- Extract the entire project. Open RemainForge.uproject in the engine version that matches your download (5.8 or 5.9). Open Content/RemainForge/Demo/Level/L_Primary and press Play.
+
+- Approach a pickup until its name appears. Press E to collect it yourself or Q to send your companion. Aim at a visible pickup within 6 m for Q. Move closer to collect it yourself. Wait for confirmation. Press R to switch camera shoulders.
+
+- Press I. Check which grid gained the stack. The header counts occupied slots. The number on the icon counts units. Click Close to return to gameplay before using K or L.
+
+Move items between characters
+
+Right-click a stack to choose an action. Give sends items to the companion. Request brings them back. Drag across grids for a direct transfer. At a distance, the companion must reach you before the counts change. The world keeps running with the inventory open.
+
+Click an item to select it. Click it again or click an empty slot to clear the selection and close an open menu. Hold for 0.2 seconds before dragging to move a stack. To divide a stack, right-click it, choose Split, set a quantity and confirm. The first empty slot in the same grid receives the new stack automatically. Leave at least one unit in the original stack. To drop a companion item, request it first. In the player grid choose Drop, or close the inventory, select a slot with 1–9 and press G to drop one unit.
+
+Press H to mark the companion’s current position. After a temporary task they return there. Press J to resume following.
+
+Connect your own Blueprint
+
+- Back up the destination project. In the Content Browser use Migrate on RemainForge/RF_Inventory. Review dependencies and choose the destination Content folder. Keep the Demo folder in the example project for reference.
+
+- Add AC_Inventory from Core/Components to your actor. Set Inventory Role to Player, Inventory Capacity to 9 and Item Database to Items/Data/DT_ItemDefinitions.
+
+- On BeginPlay call InitializeInventory before adding items. With a fresh component call AddItem for MedicalKit with quantity 7. Verify GetItemQuantity returns 7 and GetOccupiedSlotCount returns 2.
+
+- For a custom item, duplicate a row in your own copy of the table. Use a unique row name and keep it stable across saves. Point all participants at the same table. Test pickup, transfer and drop before adding more rows.
+The demo controller PC_Demo shows the input and widget wiring. For AI movement provide navigable ground between the companion, items and player.
+
+Test a round trip
+
+Drop one item, set Stay and press K. Pick the item up again. Press L to restore the saved state. Check both grids and the floor. Restart to check startup restore.
+
+The demo uses AC_DemoSnapshot and SG_DemoSnapshot with slot RF_Demo_Snapshot_101, user 0. It restores both inventories, world items and the companion mode and Stay anchor. Pending commands end on load. Keep your own SaveGame class when integrating the core.
+
+From one inventory to two
+
+In the Content Browser, start at Content/RemainForge. Keep the RF_Inventory folder path intact when migrating. The example actors and input bindings live under Demo. Copying the components alone will not spawn a companion or open the screen.
+
+- Items. In your copy of DT_ItemDefinitions, set the stack limit, icon and world mesh for each new row. Test one item before filling the table. A stack split needs a free slot, even when another slot holds the same item.
+
+- Pickup. Compare your character with BP_DemoCharacter. Use AC_WorldItemInteraction for targeting and BP_WorldItem for pickups. Put an item on a clear floor and test E before adding AI.
+
+- Companion. Give the second actor its own initialized AC_Inventory with the Companion role and the same item table. Compare BP_TradeBuddy and its AC_CompanionCommand component. Provide an AI controller and a Nav Mesh Bounds Volume. Press P in the editor to check the walkable area.
+
+- Commands. SubmitCommand returns an ID. Zero means rejected. A positive ID means accepted, not yet completed. Keep the ID with its component. Use FinishCommand with that ID when the task ends, or CancelCommand to interrupt it. Ignore late callbacks from earlier tasks.
+
+- Screen. Follow PC_Demo and WBP_PlayerInventory for the two grids. WBP_CompanionTrade handles stack movement. WBP_SaveHUD displays gameplay prompts. For a first test, request one item and confirm the total across both grids stays constant.
+
+- Persistence. Follow AC_DemoSnapshot and SG_DemoSnapshot for the sample disk save. For a custom save, inspect AC_WorldRestore and BFL_InventoryPersistence. Restore after the level and both inventory owners are ready. Keep item row names and world item IDs stable. Choose a separate slot for tests.
+Check your setup by sending the companion to a pickup with Q while in Stay mode. Confirm the companion returns, then request one unit. Drop it in open space, save, exit and reopen the project. Verify that the dropped item appears once and can be collected.
+
+Troubleshooting
+
+Why is a transfer waiting?
+
+Move onto reachable ground, check free slots and verify that the source still contains the requested quantity. Close the inventory and press J to interrupt the task and follow again.
+
+Why does the demo start with items?
+
+The demo restores its last snapshot at startup. Use a fresh test profile for the empty-inventory example.
+
+Package and credits
+
+Single-player Blueprint project for Unreal Engine 5.8 and 5.9. The example uses Windows, keyboard and mouse, and the Unreal Third Person template. The four Training Facility stations demonstrate pickup, inventory, companion commands and saving. Both characters use Epic template locomotion. ALS is not included. The sample has no network replication or combat system.
+
+Demo props and item renders use Quaternius Survival Pack (CC0) https://quaternius.com/packs/survival.html. Inter is distributed under the SIL Open Font License 1.1. See Inter-OFL.txt in the project folder. Unreal Engine template content is provided by Epic Games.
+
+Remain Forge　 /　 RF Inventory　 /　 Single-player · Blueprint
+
+The example Medical Kit and its icon use a custom bandage design. Import paths were cleared in the release. To reimport an asset, select your own source file. Keep Inter-OFL.txt when distributing the included Inter fonts.
