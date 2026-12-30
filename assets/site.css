@@ -43,6 +43,10 @@ em{color:var(--fire);font-style:normal}
 .primary,.watch,.mobiletxt{height:48px;padding:0 21px;gap:11px;border-radius:7px;font-weight:600;font-size:14px;white-space:nowrap;transition:background-color .15s}
 .primary{background:var(--fire);color:#140e09;gap:22px}
 .primary:hover{background:#ff9765}
+.demo-download{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:14px;padding:9px 15px;border:1px solid #41645c;border-radius:7px;background:#142421;color:var(--mint);font-size:14px;font-weight:600;transition:background-color .15s}
+.demo-download:hover{background:#213932;border-color:var(--mint)}
+.demo-download span{padding-left:12px;border-left:1px solid #41645c;color:#c3d6d1;font-size:12px;font-weight:500}
+@media(max-width:390px){.demo-download{gap:7px;padding:8px 9px;font-size:12px}.demo-download span{padding-left:8px;font-size:11px}}
 .watch,.mobiletxt{border:1px solid #42464a;background:#1a1d20}
 .watch span{color:#abb1b6;font-size:12px;font-weight:500}
 .watch svg{width:16px;height:16px;fill:currentColor;stroke:none}
